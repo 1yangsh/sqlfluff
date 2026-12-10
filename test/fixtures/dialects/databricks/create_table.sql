@@ -122,3 +122,12 @@ CREATE TABLE catalog.silver.child2 (
     REFERENCES catalog.silver.parent (parent_key)
     ON UPDATE NO ACTION ON DELETE NO ACTION
 ) USING DELTA;
+
+-- Create table with unnamed primary key and foreign key table constraints
+CREATE TABLE my_table (
+    col1 INT,
+    col2 INT,
+    col3 STRING,
+    PRIMARY KEY (col1, col2),
+    FOREIGN KEY (col3) REFERENCES other_table (col3)
+);
