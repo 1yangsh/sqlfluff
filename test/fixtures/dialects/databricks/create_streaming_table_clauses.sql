@@ -1,0 +1,36 @@
+-- https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-streaming-table
+
+CREATE OR REFRESH STREAMING TABLE bronze_events
+SCHEDULE EVERY 1 HOUR
+AS SELECT * FROM STREAM raw_events;
+
+CREATE STREAMING TABLE IF NOT EXISTS bronze_events
+SCHEDULE REFRESH EVERY 2 DAYS
+AS SELECT * FROM STREAM raw_events;
+
+CREATE OR REFRESH STREAMING TABLE bronze_events
+SCHEDULE CRON '0 0 * * * ? *'
+AS SELECT * FROM STREAM raw_events;
+
+CREATE OR REFRESH STREAMING TABLE bronze_events
+COMMENT 'Raw events'
+TBLPROPERTIES ('pipelines.channel' = 'PREVIEW')
+SCHEDULE CRON '0 0 * * * ? *' AT TIME ZONE 'America/Los_Angeles'
+AS SELECT * FROM STREAM raw_events;
+
+CREATE OR REFRESH STREAMING TABLE bronze_events
+TRIGGER ON UPDATE
+AS SELECT * FROM STREAM raw_events;
+
+CREATE OR REFRESH STREAMING TABLE bronze_events
+TRIGGER ON UPDATE AT MOST EVERY INTERVAL 5 MINUTES
+CLUSTER BY (event_date)
+AS SELECT * FROM STREAM raw_events;
+
+CREATE OR REFRESH STREAMING TABLE bronze_events (
+    id BIGINT,
+    region STRING
+)
+DEFAULT COLLATION UTF8_BINARY
+WITH ROW FILTER region_filter ON (region)
+AS SELECT * FROM STREAM raw_events;

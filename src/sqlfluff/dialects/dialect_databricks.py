@@ -439,6 +439,17 @@ databricks_dialect.replace(
         before=Ref.keyword("STREAMING", optional=True),
         remove=[Ref.keyword("STREAMING", optional=True)],
     ),
+    # Table clauses that only Databricks has. The schedule is for streaming tables.
+    # https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-streaming-table
+    TableDefinitionClausesGrammar=sparksql_dialect.get_grammar(
+        "TableDefinitionClausesGrammar"
+    ).copy(
+        insert=[
+            Ref("RefreshScheduleGrammar"),
+            Sequence("DEFAULT", "COLLATION", Ref("ObjectReferenceSegment")),
+            Sequence("WITH", Ref("RowFilterClauseGrammar")),
+        ],
+    ),
     # `ANALYZE TABLE ... COMPUTE DELTA STATISTICS`
     # https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-aux-analyze-table
     AnalyzeTableDeltaGrammar=Ref.keyword("DELTA"),
@@ -2356,8 +2367,9 @@ class AlterGroupStatementSegment(BaseSegment):
 
 
 databricks_dialect.add(
-    # The `schedule` of ALTER MATERIALIZED VIEW and ALTER STREAMING TABLE.
-    AlterScheduleGrammar=OneOf(
+    # The `schedule` of CREATE and ALTER STREAMING TABLE, and of
+    # ALTER MATERIALIZED VIEW.
+    RefreshScheduleGrammar=OneOf(
         Sequence(
             "SCHEDULE",
             Ref.keyword("REFRESH", optional=True),
@@ -2417,7 +2429,7 @@ class AlterMaterializedViewStatementSegment(BaseSegment):
         "VIEW",
         Ref("TableReferenceSegment"),
         OneOf(
-            Sequence(OneOf("ADD", "ALTER"), Ref("AlterScheduleGrammar")),
+            Sequence(OneOf("ADD", "ALTER"), Ref("RefreshScheduleGrammar")),
             Sequence("DROP", "SCHEDULE"),
             Sequence("ALTER", "COLUMN", Ref("AlterColumnClauseGrammar")),
             Sequence("SET", Ref("RowFilterClauseGrammar")),
@@ -2443,7 +2455,7 @@ class AlterStreamingTableStatementSegment(BaseSegment):
         "TABLE",
         Ref("TableReferenceSegment"),
         OneOf(
-            Sequence(OneOf("ADD", "ALTER"), Ref("AlterScheduleGrammar")),
+            Sequence(OneOf("ADD", "ALTER"), Ref("RefreshScheduleGrammar")),
             Sequence("DROP", "SCHEDULE"),
             Sequence("ALTER", "COLUMN", Ref("AlterColumnClauseGrammar")),
             Sequence("SET", Ref("RowFilterClauseGrammar")),

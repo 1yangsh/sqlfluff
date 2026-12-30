@@ -1,0 +1,273 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: eb46f64df483cfd2685ea7455cbb1ba12827e202a636ceda1321c2123c5904e6
+file:
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: OR
+    - keyword: REFRESH
+    - keyword: STREAMING
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: bronze_events
+    - keyword: SCHEDULE
+    - keyword: EVERY
+    - numeric_literal: '1'
+    - keyword: HOUR
+    - keyword: AS
+    - select_statement:
+        select_clause:
+          keyword: SELECT
+          select_clause_element:
+            wildcard_expression:
+              wildcard_identifier:
+                star: '*'
+        from_clause:
+          keyword: FROM
+          from_expression:
+            from_expression_element:
+              keyword: STREAM
+              table_expression:
+                table_reference:
+                  naked_identifier: raw_events
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: STREAMING
+    - keyword: TABLE
+    - keyword: IF
+    - keyword: NOT
+    - keyword: EXISTS
+    - table_reference:
+        naked_identifier: bronze_events
+    - keyword: SCHEDULE
+    - keyword: REFRESH
+    - keyword: EVERY
+    - numeric_literal: '2'
+    - keyword: DAYS
+    - keyword: AS
+    - select_statement:
+        select_clause:
+          keyword: SELECT
+          select_clause_element:
+            wildcard_expression:
+              wildcard_identifier:
+                star: '*'
+        from_clause:
+          keyword: FROM
+          from_expression:
+            from_expression_element:
+              keyword: STREAM
+              table_expression:
+                table_reference:
+                  naked_identifier: raw_events
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: OR
+    - keyword: REFRESH
+    - keyword: STREAMING
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: bronze_events
+    - keyword: SCHEDULE
+    - keyword: CRON
+    - quoted_literal: "'0 0 * * * ? *'"
+    - keyword: AS
+    - select_statement:
+        select_clause:
+          keyword: SELECT
+          select_clause_element:
+            wildcard_expression:
+              wildcard_identifier:
+                star: '*'
+        from_clause:
+          keyword: FROM
+          from_expression:
+            from_expression_element:
+              keyword: STREAM
+              table_expression:
+                table_reference:
+                  naked_identifier: raw_events
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: OR
+    - keyword: REFRESH
+    - keyword: STREAMING
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: bronze_events
+    - keyword: COMMENT
+    - quoted_literal: "'Raw events'"
+    - keyword: TBLPROPERTIES
+    - bracketed:
+        start_bracket: (
+        property_name_identifier:
+          quoted_identifier: "'pipelines.channel'"
+        comparison_operator:
+          raw_comparison_operator: '='
+        quoted_literal: "'PREVIEW'"
+        end_bracket: )
+    - keyword: SCHEDULE
+    - keyword: CRON
+    - quoted_literal: "'0 0 * * * ? *'"
+    - keyword: AT
+    - keyword: TIME
+    - keyword: ZONE
+    - quoted_literal: "'America/Los_Angeles'"
+    - keyword: AS
+    - select_statement:
+        select_clause:
+          keyword: SELECT
+          select_clause_element:
+            wildcard_expression:
+              wildcard_identifier:
+                star: '*'
+        from_clause:
+          keyword: FROM
+          from_expression:
+            from_expression_element:
+              keyword: STREAM
+              table_expression:
+                table_reference:
+                  naked_identifier: raw_events
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: OR
+    - keyword: REFRESH
+    - keyword: STREAMING
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: bronze_events
+    - keyword: TRIGGER
+    - keyword: 'ON'
+    - keyword: UPDATE
+    - keyword: AS
+    - select_statement:
+        select_clause:
+          keyword: SELECT
+          select_clause_element:
+            wildcard_expression:
+              wildcard_identifier:
+                star: '*'
+        from_clause:
+          keyword: FROM
+          from_expression:
+            from_expression_element:
+              keyword: STREAM
+              table_expression:
+                table_reference:
+                  naked_identifier: raw_events
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: OR
+    - keyword: REFRESH
+    - keyword: STREAMING
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: bronze_events
+    - keyword: TRIGGER
+    - keyword: 'ON'
+    - keyword: UPDATE
+    - keyword: AT
+    - keyword: MOST
+    - keyword: EVERY
+    - interval_expression:
+        keyword: INTERVAL
+        interval_literal:
+          numeric_literal: '5'
+          date_part: MINUTES
+    - table_cluster_by_clause:
+      - keyword: CLUSTER
+      - keyword: BY
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: event_date
+          end_bracket: )
+    - keyword: AS
+    - select_statement:
+        select_clause:
+          keyword: SELECT
+          select_clause_element:
+            wildcard_expression:
+              wildcard_identifier:
+                star: '*'
+        from_clause:
+          keyword: FROM
+          from_expression:
+            from_expression_element:
+              keyword: STREAM
+              table_expression:
+                table_reference:
+                  naked_identifier: raw_events
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: OR
+    - keyword: REFRESH
+    - keyword: STREAMING
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: bronze_events
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+          column_reference:
+            naked_identifier: id
+          data_type:
+            primitive_type:
+              keyword: BIGINT
+      - comma: ','
+      - column_definition:
+          column_reference:
+            naked_identifier: region
+          data_type:
+            primitive_type:
+              keyword: STRING
+      - end_bracket: )
+    - keyword: DEFAULT
+    - keyword: COLLATION
+    - object_reference:
+        naked_identifier: UTF8_BINARY
+    - keyword: WITH
+    - keyword: ROW
+    - keyword: FILTER
+    - object_reference:
+        naked_identifier: region_filter
+    - keyword: 'ON'
+    - bracketed:
+        start_bracket: (
+        column_reference:
+          naked_identifier: region
+        end_bracket: )
+    - keyword: AS
+    - select_statement:
+        select_clause:
+          keyword: SELECT
+          select_clause_element:
+            wildcard_expression:
+              wildcard_identifier:
+                star: '*'
+        from_clause:
+          keyword: FROM
+          from_expression:
+            from_expression_element:
+              keyword: STREAM
+              table_expression:
+                table_reference:
+                  naked_identifier: raw_events
+- statement_terminator: ;
